@@ -20,10 +20,23 @@ const llm = new ChatGroq({
 })
 
 
-while(true){
-    let userInput = await  readline.question("Enter your msg");
-   const response =  await llm.invoke(userInput); // user se input leta rahega...
+const aiChat = async (lavda)=>{
+    while(true){
+    let userInput = await  readline.question(lavda);
+   const response =  await llm.stream([{
+    role:"user",
+    content: userInput,
+   }]); // user se input leta rahega...
    
-   console.log(response.content);
+   for await (const chunks of response){
+    process.stdout.write(chunks.content);
+   }
+};
+
+
+
+
 }
+
+aiChat("Kya re badwe --->");
 
