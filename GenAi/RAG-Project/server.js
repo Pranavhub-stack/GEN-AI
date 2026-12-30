@@ -1,3 +1,5 @@
+import "dotenv/config"
+
 import llm  from "./src/config/llm.js";
 
 
